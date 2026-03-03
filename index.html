@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    background:#050510;
+    color:white;
+    overflow:hidden;
+}
+
+/* Neon Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle,#00f7ff33,transparent);
+    top:-200px;
+    left:-200px;
+    animation:move 10s infinite alternate;
+}
+
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(300px,200px);}
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:350px;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px #00f7ff55;
+    animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%,-40%);}
+    to{opacity:1;transform:translate(-50%,-50%);}
+}
+
+img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #00f7ff;
+    box-shadow:0 0 15px #00f7ff;
+    margin-bottom:15px;
+}
+
+h2{
+    font-size:22px;
+    background:linear-gradient(90deg,#00f7ff,#ff00c8);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+p{
+    font-size:13px;
+    opacity:0.8;
+    margin:10px 0 20px 0;
+}
+
+.btn{
+    display:inline-block;
+    padding:8px 20px;
+    margin:5px;
+    border-radius:25px;
+    text-decoration:none;
+    font-size:13px;
+    transition:0.3s;
+}
+
+.primary{
+    background:#00f7ff;
+    color:black;
+    box-shadow:0 0 10px #00f7ff;
+}
+
+.primary:hover{
+    background:#ff00c8;
+    box-shadow:0 0 20px #ff00c8;
+}
+
+.toggle{
+    background:transparent;
+    border:1px solid #00f7ff;
+    color:#00f7ff;
+}
+
+.toggle:hover{
+    background:#00f7ff22;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="https://drive.google.com/uc?export=view&id=1SnbbEW7exAbDagwR-c-kX-MkFMKQjB_T"alt="">
+    <h2>YosiDev</h2>
+    <p>Game Creator • Fisch player 🤓</p>
+
+    <a href="#" class="btn primary">Portfolio</a>
+    <a href="https://wa.me/6281586919100" class="btn primary">WhatsApp</a>
+    <br>
+    <button class="btn toggle" onclick="changeGlow()">Change Glow</button>
+</div>
+
+<script>
+function changeGlow(){
+    const container=document.querySelector(".container");
+    const colors=["#00f7ff","#ff00c8","#00ff88","#ffaa00"];
+    const random=colors[Math.floor(Math.random()*colors.length)];
+    container.style.boxShadow="0 0 25px "+random+"55";
+}
+</script>
+
+</body>
+</html>
